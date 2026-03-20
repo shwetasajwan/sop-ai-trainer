@@ -14,6 +14,25 @@ A fully automated pipeline that takes any SOP (PDF or TXT) and instantly generat
 - ❓ **Quiz Questions** — 5 evaluation questions with options and correct answers
 - 💡 **SOP Improvement Suggestions** — strengths, gaps, and recommendations
 
+## 🔄 Automation Pipeline
+This system is **fully automated** — zero manual steps required:
+```
+User uploads SOP (PDF/TXT)
+        ↓
+PyPDF2 automatically extracts raw text
+        ↓
+Text sent to Groq LLaMA 3.3 70B with structured prompt
+        ↓
+AI automatically generates 4 sections based on difficulty level
+        ↓
+Streamlit automatically parses and displays in 4 tabs
+        ↓
+User downloads full report in one click
+```
+
+No copy-pasting. No manual formatting. No human effort in between.
+
+
 ## 🚀 Features
 - 🎯 **Difficulty Selector** — Beginner / Intermediate / Expert level
 - 📊 **SOP Stats** — word count, character count, estimated pages
@@ -49,6 +68,16 @@ Streamlit parses and displays in 4 tabs
         ↓
 User downloads full report
 ```
+## 🛠️ Tech Stack
+
+| Tool | Version | Purpose |
+|---|---|---|
+| Python | 3.10+ | Core language |
+| Streamlit | Latest | Frontend UI |
+| Groq API | LLaMA 3.3 70B | AI text generation |
+| PyPDF2 | Latest | PDF text extraction |
+| python-dotenv | Latest | Environment variable management |
+
 ## Future Improvements
 - Export training content as PowerPoint slides
 - Multi-language SOP support
@@ -62,8 +91,23 @@ groq
 PyPDF2
 python-dotenv
 ```
+## 🛠️ Setup Instructions
 
+```bash
+# Clone repository
+git clone https://github.com/shwetasajwan/sop-ai-trainer.git
 
+# Navigate to folder
+cd sop-ai-trainer
+
+# Install dependencies
+pip install -r requirements.txt
+
+# Create .env file and add your API key
+GROQ_API_KEY=your_api_key_here
+
+# Run the app
+streamlit run app.py
 
 
 
